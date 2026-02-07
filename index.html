@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Radium v199 - Mini Map Edition</title>
+    <style>
+        :root { --wk-w: 85px; --bk-w: 52px; --tx: transparent; }
+        
+        /* --- ORIGINAL BODY THEMES (1-35) --- */
+        body.t1 { --bg: #2c3e50; --hdr: #1a252f; --wk: linear-gradient(145deg, #e0e0e0, #ffffff); --bk: #111; --glow: #3498db; --txt: #2c3e50; --btxt: #fff; --htxt: #fff; --k-radius: 2px; --k-tex: url('data:image/svg+xml,<svg opacity="0.2" xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="gray"/><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100" height="100" filter="url(%23n)"/></svg>'); }
+        body.t2 { --bg: #0a0a0a; --hdr: #000; --wk: #111; --bk: #00ffcc; --glow: #00ffcc; --txt: #00ffcc; --btxt: #000; --htxt: #00ffcc; --k-radius: 0px; --k-clip: polygon(10% 0, 90% 0, 100% 10%, 100% 90%, 90% 100%, 10% 100%, 0 90%, 0 10%); --k-tex: repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(0,255,204,0.1) 2px, rgba(0,255,204,0.1) 4px); }
+        body.t3 { --bg: #4a0e0e; --hdr: #2a0505; --wk: #fff5f5; --bk: #800000; --glow: #ffcc00; --txt: #4a0e0e; --btxt: #fff; --htxt: #ffcc00; --k-radius: 40px 40px 10px 10px; --k-tex: radial-gradient(circle, rgba(255,255,255,0.2) 1px, transparent 1px); --k-size: 10px 10px; }
+        body.t4 { --bg: #120458; --hdr: #0a022d; --wk: #f0f0ff; --bk: #ff0055; --glow: #ff0055; --txt: #120458; --btxt: #fff; --htxt: #fff; --k-clip: polygon(0 0, 100% 5%, 100% 100%, 0 95%); --k-tex: linear-gradient(to right, rgba(255,0,85,0.1), transparent); }
+        body.t5 { --bg: #1b2e1b; --hdr: #0f1a0f; --wk: #e8f5e9; --bk: #2e7d32; --glow: #8bc34a; --txt: #1b2e1b; --btxt: #fff; --htxt: #fff; --k-radius: 30% 70% 70% 30% / 10% 10% 90% 90%; --k-tex: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"><rect width="4" height="4" fill="%232e7d32" fill-opacity="0.1"/></svg>'); }
+        body.t6 { --bg: #111; --hdr: #000; --wk: linear-gradient(to bottom, #fdfc47, #24fe41); --bk: #000; --glow: #fdfc47; --txt: #000; --btxt: #fff; --htxt: #fff; --k-radius: 5px; --wk-shadow: inset 2px 2px 5px #fff, inset -2px -2px 5px rgba(0,0,0,0.5); }
+        body.t7 { --bg: #001f3f; --hdr: #001226; --wk: #e1f5fe; --bk: #0074d9; --glow: #7fdbff; --txt: #001f3f; --btxt: #fff; --htxt: #fff; --k-radius: 0 0 50px 50px; --k-tex: radial-gradient(circle at 20% 30%, white 1px, transparent 4px); --k-size: 20px 20px; }
+        body.t8 { --bg: #2f3640; --hdr: #22272e; --wk: #dcdde1; --bk: #191919; --glow: #f5f6fa; --txt: #2f3640; --btxt: #fff; --htxt: #fff; --k-radius: 8px; --wk-shadow: 0 8px 0 #7f8c8d; }
+        body.t9 { --bg: #2d004d; --hdr: #1a002e; --wk: #f3e5f5; --bk: #6a1b9a; --glow: #e040fb; --txt: #2d004d; --btxt: #fff; --htxt: #fff; --k-clip: polygon(20% 0%, 80% 0%, 100% 20%, 100% 100%, 0% 100%, 0% 20%); --k-tex: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, transparent 50%); }
+        body.t10 { --bg: #1a0a0a; --hdr: #000; --wk: #333; --bk: #ff4500; --glow: #ff4500; --txt: #ff4500; --btxt: #000; --htxt: #fff; --k-radius: 4px; --k-tex: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><filter id="f"><feTurbulence baseFrequency="0.5"/></filter><rect width="100" height="100" filter="url(%23f)" opacity="0.3"/></svg>'); }
+        body.t11 { --bg: #fce4ec; --hdr: #f8bbd0; --wk: #ffffff; --bk: #e91e63; --glow: #ff4081; --txt: #880e4f; --btxt: #fff; --htxt: #880e4f; --k-radius: 20px; --wk-shadow: inset -5px -5px 10px rgba(233,30,99,0.2); }
+        body.t12 { --bg: #111; --hdr: #050505; --wk: #222; --bk: #444; --glow: #ffffff; --txt: #eee; --btxt: #fff; --htxt: #fff; --k-radius: 0; --k-tex: linear-gradient(45deg, #111 25%, transparent 25%), linear-gradient(-45deg, #111 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #111 75%), linear-gradient(-45deg, transparent 75%, #111 75%); --k-size: 4px 4px; }
+        body.t13 { --bg: #3e2723; --hdr: #1b0000; --wk: #fff3e0; --bk: #ff9800; --glow: #ffe082; --txt: #3e2723; --btxt: #fff; --htxt: #fff; --k-radius: 15px 2px 15px 2px; --k-tex: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="2" height="2"><rect width="1" height="1" fill="rgba(0,0,0,0.05)"/></svg>'); }
+        body.t14 { --bg: #e1f5fe; --hdr: #b3e5fc; --wk: rgba(255,255,255,0.8); --bk: rgba(1, 87, 155, 0.9); --glow: #03a9f4; --txt: #01579b; --btxt: #fff; --htxt: #01579b; --k-radius: 12px; --wk-shadow: 0 4px 30px rgba(0, 0, 0, 0.1); --backdrop: blur(5px); }
+        body.t15 { --bg: #f5f5f5; --hdr: #e0e0e0; --wk: #fff; --bk: #424242; --glow: #9e9e9e; --txt: #212121; --btxt: #fff; --htxt: #212121; --k-radius: 0; --wk-shadow: 5px 5px 0px #ccc; }
+        body.t16 { --bg: #000; --hdr: #001100; --wk: #000; --bk: #00ff41; --glow: #00ff41; --txt: #00ff41; --btxt: #000; --htxt: #00ff41; --k-radius: 0; --k-tex: linear-gradient(to bottom, transparent, rgba(0,255,65,0.2) 50%, transparent); --k-size: 100% 4px; }
+        body.t17 { --bg: #2d132c; --hdr: #190a19; --wk: linear-gradient(to bottom, #ff9a9e, #fad0c4); --bk: #801336; --glow: #ee4540; --txt: #2d132c; --btxt: #fff; --htxt: #fff; --k-radius: 0 0 30px 0; }
+        body.t18 { --bg: #0d47a1; --hdr: #002171; --wk: #e3f2fd; --bk: #1565c0; --glow: #bbdefb; --txt: #0d47a1; --btxt: #fff; --htxt: #fff; --k-radius: 0; --k-tex: linear-gradient(rgba(255,255,255,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.3) 1px, transparent 1px); --k-size: 10px 10px; }
+        body.t19 { --bg: #211a1d; --hdr: #000; --wk: #d7ccc8; --bk: #4e342e; --glow: #8d6e63; --txt: #3e2723; --btxt: #fff; --htxt: #fff; --k-radius: 3px; --k-tex: repeating-radial-gradient(circle at 50% 50%, rgba(0,0,0,0.05), rgba(0,0,0,0.1) 10px); }
+        body.t20 { --bg: #020b16; --hdr: #01050a; --wk: #b0bec5; --bk: #37474f; --glow: #00e5ff; --txt: #020b16; --btxt: #fff; --htxt: #00e5ff; --k-clip: polygon(0 0, 100% 0, 90% 100%, 10% 100%); }
+        body.t21 { --bg: #f0f4f8; --hdr: #d9e2ec; --wk: #ffffff; --bk: #627d98; --glow: #9fb3c8; --txt: #102a43; --btxt: #fff; --htxt: #102a43; --k-radius: 50px; }
+        body.t22 { --bg: #2e1503; --hdr: #1a0c02; --wk: linear-gradient(145deg, #b87333, #e3964d); --bk: #3d1c02; --glow: #ffcc80; --txt: #2e1503; --btxt: #fff; --htxt: #fff; --k-radius: 5px 5px 0 0; }
+        body.t23 { --bg: #000; --hdr: #080808; --wk: #1a1a1a; --bk: #333; --glow: #666; --txt: #fff; --btxt: #fff; --htxt: #fff; --k-radius: 0; --k-tex: radial-gradient(#333 1px, transparent 1px); --k-size: 5px 5px; }
+        body.t24 { --bg: #e0e5ec; --hdr: #d1d9e6; --wk: linear-gradient(145deg, #f0f5ff, #caced3); --bk: #2d3436; --glow: #a3b1c6; --txt: #444; --btxt: #fff; --htxt: #444; --k-radius: 12px; --wk-shadow: 6px 6px 12px #b8b9be, -6px -6px 12px #ffffff; }
+        body.t25 { --bg: #121212; --hdr: #000; --wk: linear-gradient(145deg, #1e1e1e, #111111); --bk: #cf0000; --glow: #cf0000; --txt: #888; --btxt: #fff; --htxt: #fff; --k-radius: 4px; --wk-shadow: inset 1px 1px 2px #444, 4px 4px 10px #000; }
+        body.t26 { --bg: #064e3b; --hdr: #022c22; --wk: rgba(16, 185, 129, 0.2); --bk: #064e3b; --glow: #10b981; --txt: #fff; --btxt: #fff; --htxt: #34d399; --k-radius: 15px; --backdrop: blur(10px); --wk-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37); }
+        body.t27 { --bg: #2c3e50; --hdr: #1a252f; --wk: linear-gradient(to bottom, #f0f0f0, #bebebe); --bk: #222; --glow: #95a5a6; --txt: #2c3e50; --btxt: #fff; --htxt: #ecf0f1; --k-radius: 2px 2px 10px 10px; --wk-shadow: 0 10px 0 #7f8c8d, 0 15px 20px rgba(0,0,0,0.5); }
+        body.t28 { --bg: #1a1a00; --hdr: #000; --wk: #222; --bk: #ffc400; --glow: #ffc400; --txt: #ffc400; --btxt: #000; --htxt: #ffc400; --k-radius: 0; --k-tex: repeating-linear-gradient(90deg, transparent, transparent 10px, rgba(255,196,0,0.05) 10px, rgba(255,196,0,0.05) 11px); }
+        body.t29 { --bg: #f8fafc; --hdr: #f1f5f9; --wk: #ffffff; --bk: #0f172a; --glow: #38bdf8; --txt: #64748b; --btxt: #fff; --htxt: #1e293b; --k-radius: 10px; --wk-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+        body.t30 { --bg: #450a0a; --hdr: #2a0505; --wk: linear-gradient(to bottom, #ff4d4d, #990000); --bk: #000; --glow: #ff0000; --txt: #fff; --btxt: #fff; --htxt: #fecaca; --k-radius: 0 0 20px 20px; --wk-shadow: inset 0 5px 15px rgba(255,255,255,0.4); }
+        body.t31 { --bg: #374151; --hdr: #1f2937; --wk: #9ca3af; --bk: #111827; --glow: #f9fafb; --txt: #111827; --btxt: #fff; --htxt: #f3f4f6; --k-radius: 2px; --wk-shadow: inset -4px -4px 0px rgba(0,0,0,0.2), 4px 4px 0px rgba(255,255,255,0.1) 100%; }
+        body.t32 { --bg: #2e1065; --hdr: #1e1b4b; --wk: #ddd6fe; --bk: #7c3aed; --glow: #c4b5fd; --txt: #4c1d95; --btxt: #fff; --htxt: #ede9fe; --k-radius: 25px; }
+        body.t33 { --bg: #000; --hdr: #000; --wk: #1a1a1a; --bk: linear-gradient(to bottom, #fde68a, #b45309); --glow: #fbbf24; --txt: #fbbf24; --btxt: #000; --htxt: #fff; --k-radius: 5px; --wk-shadow: 0 0 10px rgba(251, 191, 36, 0.2); }
+        body.t34 { --bg: #7c2d12; --hdr: #431407; --wk: #ffedd5; --bk: #9a3412; --glow: #fdba74; --txt: #7c2d12; --btxt: #fff; --htxt: #ffedd5; --k-radius: 15px 15px 5px 5px; --wk-shadow: 0 6px 0 #c2410c; }
+        body.t35 { --bg: #020617; --hdr: #000; --wk: rgba(255,255,255,0.05); --bk: #3b82f6; --glow: #60a5fa; --txt: #fff; --btxt: #fff; --htxt: #fff; --k-radius: 0; --k-tex: radial-gradient(circle at center, #1e293b 0%, #020617 100%); --backdrop: blur(20px); }
+
+        /* --- COLORFUL HEADER THEMES --- */
+        .h-tx1, body.h-tx1 .header { background: linear-gradient(90deg, #ff00cc, #3333ff); border-bottom: 3px solid #fff !important; }
+        .h-tx2, body.h-tx2 .header { background: linear-gradient(90deg, #f12711, #f5af19); border-bottom: 3px solid #fff !important; }
+        .h-tx3, body.h-tx3 .header { background: linear-gradient(90deg, #00b09b, #96c93d); border-bottom: 3px solid #fff !important; }
+        .h-tx4, body.h-tx4 .header { background: linear-gradient(90deg, #8E2DE2, #4A00E0); border-bottom: 3px solid #00f2fe !important; }
+        .h-tx5, body.h-tx5 .header { background: linear-gradient(90deg, #FF5F6D, #FFC371); border-bottom: 3px solid #ff0055 !important; }
+        .h-tx6, body.h-tx6 .header { background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); border-bottom: 3px solid #38bdf8 !important; }
+        .h-tx7, body.h-tx7 .header { background: #ff4757; background-image: radial-gradient(#ffffff 10%, transparent 10%); background-size: 10px 10px; border-bottom: 3px solid #2f3542 !important; }
+        .h-tx8, body.h-tx8 .header { background: #2ed573; border-bottom: 5px solid #ffa502 !important; }
+        .h-tx9, body.h-tx9 .header { background: #1e90ff; background-image: repeating-linear-gradient(45deg, transparent, transparent 5px, rgba(255,255,255,0.1) 5px, rgba(255,255,255,0.1) 10px); border-bottom: 3px solid #fff !important; }
+        .h-tx10, body.h-tx10 .header { background: #5352ed; border-bottom: 3px solid #ff4757 !important; box-shadow: inset 0 0 20px rgba(255,255,255,0.3); }
+        .h-tx11, body.h-tx11 .header { background: #fab1a0; border-bottom: 3px solid #e17055 !important; }
+        .h-tx12, body.h-tx12 .header { background: #81ecec; border-bottom: 3px solid #00cec9 !important; }
+        .h-tx13, body.h-tx13 .header { background: #a29bfe; border-bottom: 3px solid #6c5ce7 !important; }
+        .h-tx14, body.h-tx14 .header { background: #ffeaa7; border-bottom: 3px solid #fdcb6e !important; }
+        .h-tx15, body.h-tx15 .header { background: #fd79a8; border-bottom: 3px solid #e84393 !important; }
+        .h-tx16, body.h-tx16 .header { background: #2c3e50; border-bottom: 4px solid #00ffcc !important; box-shadow: 0 0 15px #00ffcc; }
+        .h-tx17, body.h-tx17 .header { background: #800000; border-bottom: 3px solid #ffcc00 !important; }
+        .h-tx18, body.h-tx18 .header { background: #4834d4; border-bottom: 3px solid #be2edd !important; }
+        .h-tx19, body.h-tx19 .header { background: #130f40; border-bottom: 3px solid #f0932b !important; }
+        .h-tx20, body.h-tx20 .header { background: #30336b; border-bottom: 3px solid #ffbe76 !important; }
+        .h-tx21, body.h-tx21 .header { background: linear-gradient(135deg, #1e3a8a, #3b82f6); border-bottom: 3px solid #60a5fa !important; }
+        .h-tx22, body.h-tx22 .header { background: #312e81; background-image: radial-gradient(circle at 2px 2px, #4338ca 1px, transparent 0); background-size: 15px 15px; border-bottom: 3px solid #818cf8 !important; }
+        .h-tx23, body.h-tx23 .header { background: linear-gradient(to right, #7c2d12, #ea580c); border-bottom: 3px solid #ffedd5 !important; }
+        .h-tx24, body.h-tx24 .header { background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(15px); border-bottom: 3px solid rgba(255,255,255,0.5) !important; }
+        .h-tx25, body.h-tx25 .header { background: #064e3b; border-bottom: 4px solid #10b981 !important; position: relative; }
+        .h-tx26, body.h-tx26 .header { background: #4c1d95; border-bottom: 3px solid #d8b4fe !important; box-shadow: 0 0 15px #a855f7; }
+        .h-tx27, body.h-tx27 .header { background: #831843; border-bottom: 3px solid #f472b6 !important; background-image: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.2) 50%); background-size: 100% 4px; }
+        .h-tx28, body.h-tx28 .header { background: #451a03; border-bottom: 3px solid #fbbf24 !important; }
+        .h-tx29, body.h-tx29 .header { background: #1e293b; border-bottom: 4px solid #38bdf8 !important; }
+        .h-tx30, body.h-tx30 .header { background: #111827; border-bottom: 3px solid #4ade80 !important; background-image: radial-gradient(#1f2937 20%, transparent 20%); background-size: 10px 10px; }
+
+        /* --- HIGHLIGHT FOR SELECTED ITEMS --- */
+        .t-dot.selected, .h-dot.selected { border: 3px solid #fff !important; box-shadow: 0 0 12px #fff; transform: scale(1.15); z-index: 10; }
+
+        * { -webkit-user-select: none; user-select: none; box-sizing: border-box; touch-action: none; outline: none; }
+        body, html { margin: 0; padding: 0; width: 100vw; height: 100vh; overflow: hidden; background: var(--bg); font-family: sans-serif; position: fixed; max-width: 100%; transition: background 0.3s ease; }
+        #app { display: flex; flex-direction: column; width: 100vh; height: 100vw; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(90deg); overflow: hidden; }
+        @media screen and (orientation: landscape) { #app { width: 100vw; height: 100vh; transform: translate(-50%, -50%) rotate(0deg); } }
+        
+        .header { height: 75px; background: var(--hdr); border-bottom: 3px solid var(--glow); display: flex; align-items: center; justify-content: flex-start; padding: 0 10px; z-index: 1000; gap: 10px; overflow: hidden; transition: all 0.4s ease; }
+        .menu-btn { background: var(--glow); color: #000; border: none; padding: 10px 14px; border-radius: 8px; font-weight: 900; font-size: 11px; cursor: pointer; white-space: nowrap; flex-shrink: 0; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        
+        .viewport { flex: 1; position: relative; overflow: hidden; width: 100%; }
+        .strip { position: absolute; height: 100%; display: flex; z-index: 10; transition: transform 0.2s cubic-bezier(0.1, 0.7, 0.1, 1); will-change: transform; }
+        .key-box { position: relative; height: 100%; flex-shrink: 0; width: var(--wk-w); pointer-events: none; }
+        
+        .white, .black { 
+            pointer-events: auto; 
+            background-image: var(--k-tex); 
+            background-size: var(--k-size, auto); 
+            border-radius: var(--k-radius, 0 0 15px 15px);
+            clip-path: var(--k-clip, none);
+            backdrop-filter: var(--backdrop, none);
+            transition: transform 0.1s, background-color 0.2s, box-shadow 0.2s;
+        } 
+        
+        .white { width: 96%; height: 100%; background-color: var(--wk) !important; margin: 0 auto; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 30px; color: var(--txt); font-weight: 900; border: 1.5px solid var(--glow); position: relative; box-shadow: var(--wk-shadow, none); }
+        .black { width: var(--bk-w); height: 58%; position: absolute; top: 0; left: calc(var(--wk-w) - (var(--bk-w)/2)); z-index: 100; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 25px; color: #fff; font-weight: 900; background-color: var(--bk) !important; border: 2px solid rgba(255,255,255,0.2); }
+        
+        .white.active { transform: translateY(8px) scale(0.98); background: var(--key-color) !important; color: #fff !important; box-shadow: 0 0 60px 20px var(--key-color); z-index: 1000; }
+        .black.active { transform: translateY(4px) scale(0.96); background: var(--key-color) !important; box-shadow: 0 0 70px 25px var(--key-color); z-index: 1001; }
+        
+        .vol-box { display: flex; align-items: center; gap: 4px; background: rgba(128,128,128,0.1); padding: 5px 12px; border-radius: 50px; border: 1px solid var(--glow); flex-shrink: 0; margin-left: auto; margin-right: auto; }
+        .vol-btn { color: var(--glow); background: none; border: none; font-size: 22px; cursor: pointer; padding: 0 8px; }
+        #volDisp { color: var(--htxt); font-size:14px; font-weight:900; width:38px; text-align:center; }
+        .ctrl-group { display: flex; gap: 6px; align-items: center; margin-right: 25px; flex-shrink: 0; }
+        .ui-btn { background: #000; color: #fff; border: 2px solid var(--glow); width: 38px; height: 38px; border-radius: 8px; font-size: 18px; display: flex; align-items: center; justify-content: center; }
+        .stop-btn { background: #ff4444; color: #fff; border: none; padding: 0 14px; height: 38px; border-radius: 8px; font-weight: 900; font-size: 11px; }
+        .fs-btn { background: var(--glow); color: #000; border: none; padding: 0 14px; height: 38px; border-radius: 8px; font-weight: 900; font-size: 11px; }
+        .view-btn { background: #fff; color: #000; border: none; padding: 0 14px; height: 38px; border-radius: 8px; font-weight: 900; font-size: 11px; }
+        .rec-btn { background: #ff0000; color: #fff; border: none; padding: 0 14px; height: 38px; border-radius: 8px; font-weight: 900; font-size: 11px; display: flex; align-items: center; gap: 6px; }
+        
+        /* WHATSAPP STYLE RECORDING ANIMATION */
+        .rec-btn.recording { animation: blink 1s infinite; background: #ff4d4d !important; border: 2px solid white; }
+        @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0.7; } 100% { opacity: 1; } }
+
+        .drop-box { position: absolute; top: 80px; background: rgba(0,0,0,0.95); border: 2px solid var(--glow); padding: 12px; border-radius: 15px; display: none; flex-direction: column; z-index: 2000; width: 230px; max-height: 420px; overflow-y: auto; }
+        .theme-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+        .t-dot { width: 35px; height: 35px; border-radius: 8px; border: 2px solid #555; cursor: pointer; }
+        .hdr-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+        .h-dot { width: 35px; height: 35px; border-radius: 6px; border: 1px solid #777; cursor: pointer; position: relative; transition: transform 0.2s; }
+        .h-dot:hover { transform: scale(1.1); }
+        .i-opt { font-size: 32px; cursor: pointer; opacity: 0.3; padding: 5px; }
+        .i-opt.active { opacity: 1; transform: scale(1.15); }
+        #particleCanvas { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+        
+        /* SLIDER & MINI MAP */
+        .nav-slider-container { height: 25px; background: #000; width: 100%; position: relative; border-bottom: 1px solid #333; overflow: hidden; }
+        .nav-handle { width: 15%; height: 100%; background: var(--glow); position: absolute; border-radius: 4px; z-index: 5; opacity: 0.6; border: 1.5px solid #fff; }
+        
+        .mini-map { position: absolute; inset: 0; display: flex; width: 100%; height: 100%; pointer-events: none; }
+        .m-key { flex: 1; border-right: 0.1px solid rgba(255,255,255,0.05); height: 100%; position: relative; transition: background 0.2s; }
+        .m-key.white { background: var(--m-wk-bg) !important; border: none; border-radius: 0; padding: 0; box-shadow: none; }
+        .m-key.black { background: #000 !important; width: 60%; height: 60%; position: absolute; top: 0; left: 70%; z-index: 2; border: none; border-radius: 0; padding: 0; }
+        .m-key.active { background: var(--key-color) !important; opacity: 1; box-shadow: 0 0 5px var(--key-color); }
+
+        #splash { position: fixed; inset: 0; background: #000; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; cursor: pointer; }
+        
+        /* FIX: LIBRARY FILE NAME VISIBILITY */
+        .rec-item { 
+            display: flex; 
+            align-items: center; 
+            padding: 10px; 
+            border-bottom: 1px solid #333; 
+            gap: 5px; 
+            background: rgba(255,255,255,0.05);
+            margin-bottom: 4px;
+            border-radius: 6px;
+        }
+        .rec-item strong {
+            color: #FFFFFF !important;
+            text-shadow: 1px 1px 2px #000;
+            font-family: sans-serif;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-mini { padding: 4px 8px; border: none; border-radius: 4px; font-size: 10px; font-weight: bold; cursor: pointer; }
+        .wa-btn { background: #25D366 !important; color: white !important; }
+    </style>
+</head>
+<body class="t24">
+
+<div id="splash" onclick="boot()">
+    <h1 style="color:#38bdf8; font-size: 45px; margin:0;">RADIUM v199</h1>
+    <p>MINI PIANO MAP • 3D THEMES</p>
+    <div style="margin-top:20px; border:3px solid #38bdf8; padding:12px 45px; border-radius:50px;">LOAD ENGINE</div>
+</div>
+
+<div id="app">
+    <div id="kbModal" style="position:fixed; inset:0; background:rgba(0,0,0,0.8); z-index:10000; display:none; align-items:center; justify-content:center;">
+        <div style="background:#111; padding:20px; border-radius:15px; border:2px solid var(--glow); width:90%; max-width:500px;">
+            <div id="kbInputDisplay" style="background:#000; color:var(--glow); padding:15px; font-size:20px; margin-bottom:15px; border-radius:8px;"></div>
+            <div id="kbKeys" style="display:flex; flex-direction:column; gap:5px;"></div>
+        </div>
+    </div>
+
+    <div class="header">
+        <div style="display:flex; gap:6px;">
+            <button class="menu-btn" onclick="toggle('themeDrop')">THEMES</button>
+            <button class="menu-btn" onclick="toggle('hdrDrop')">HEADER</button>
+            <button class="menu-btn" id="activeInstName" onclick="toggle('instDrop')">SOUNDS</button>
+            <button class="menu-btn" onclick="toggle('recListDrop')">LIBRARY</button>
+        </div>
+        <div class="vol-box">
+            <button class="vol-btn" onclick="updVol(-0.1)">-</button>
+            <div id="volDisp">80%</div>
+            <button class="vol-btn" onclick="updVol(0.1)">+</button>
+        </div>
+        <div class="ctrl-group">
+            <button id="recBtn" class="rec-btn" onclick="toggleWA_Rec()"><div id="recDot" style="width:10px; height:10px; background:#fff; border-radius:50%;"></div><span id="recBtnTxt">REC</span></button>
+            <button class="view-btn" onclick="toggleView()">VIEW</button>
+            <button class="ui-btn" onclick="setZ(-10)">-</button>
+            <button class="ui-btn" onclick="setZ(10)">+</button>
+            <button class="stop-btn" onclick="stopAllPlayback()">STOP</button>
+            <button class="fs-btn" onclick="toggleFS()">FULL</button>
+        </div>
+    </div>
+
+    <div id="themeDrop" class="drop-box" style="left:15px; width:260px;"><div class="theme-grid" id="themeGrid"></div></div>
+    <div id="hdrDrop" class="drop-box" style="left:75px; width:240px;"><div class="hdr-grid" id="hdrGrid"></div></div>
+
+    <div id="instDrop" class="drop-box" style="left:140px; width:280px; flex-direction:row; flex-wrap:wrap; justify-content:center;">
+        <span class="i-opt" id="opt-piano" onclick="updI('piano', this)">🎹</span>
+        <span class="i-opt" id="opt-soft-grand" onclick="updI('soft-grand', this)">🎹☁️</span>
+        <span class="i-opt" id="opt-crystal-piano" onclick="updI('crystal-piano', this)">💎🎹</span>
+        <span class="i-opt" id="opt-organ" onclick="updI('organ', this)">⛪</span>
+        <span class="i-opt" id="opt-santoor" onclick="updI('santoor', this)">🏔️</span>
+        <span class="i-opt" id="opt-ebass" onclick="updI('ebass', this)">🎸🔊</span>
+        <span class="i-opt" id="opt-space" onclick="updI('space', this)">🌌</span>
+        <span class="i-opt" id="opt-ambient-pro" onclick="updI('ambient-pro', this)">🌫️</span>
+        <span class="i-opt" id="opt-silk-pad" onclick="updI('silk-pad', this)">🧶</span>
+        <span class="i-opt" id="opt-tabla" onclick="updI('tabla', this)">🪘</span>
+        <span class="i-opt" id="opt-nagara" onclick="updI('nagara', this)">🥁🛕</span>
+        <span class="i-opt" id="opt-bansuri" onclick="updI('bansuri', this)">🪈✨</span>
+        <span class="i-opt" id="opt-drums" onclick="updI('drums', this)">🥁</span>
+        <span class="i-opt" id="opt-sitar" onclick="updI('sitar', this)">🪕</span>
+        <span class="i-opt" id="opt-rhodes" onclick="updI('rhodes', this)">🎵⚡</span>
+        <span class="i-opt" id="opt-trumpet" onclick="updI('trumpet', this)">🎺💥</span>
+        <span class="i-opt" id="opt-violin" onclick="updI('violin', this)">🎻</span>
+        <span class="i-opt" id="opt-guitar" onclick="updI('guitar', this)">🎸</span>
+        <span class="i-opt" id="opt-sax" onclick="updI('sax', this)">🎷</span>
+        <span class="i-opt" id="opt-synth" onclick="updI('synth', this)">🎹✨</span>
+    </div>
+
+    <div id="recListDrop" class="drop-box" style="left:210px; width:280px;"><div id="recContainer"></div></div>
+
+    <div class="nav-slider-container" id="sliderBar">
+        <div class="mini-map" id="miniMap"></div>
+        <div class="nav-handle" id="handle"></div>
+    </div>
+
+    <div class="viewport">
+        <canvas id="particleCanvas"></canvas>
+        <div class="strip" id="strip"></div>
+    </div>
+</div>
+
+<script>
+    let aCtx, mGain, limiter, scrollX = 0, currentInst = 'piano', zoom = 85, vol = 0.8;
+    let activeNodes = new Map(), canvas, ctx, particles = [], db;
+    let isRecording = false, startTime = 0, currentSequence = [], keyElements = new Map(), miniElements = new Map();
+    let kbBuffer = ""; let activePlaybackTimeouts = [];
+    let activePointers = new Map();
+
+    // WHATSAPP AUDIO RECORDING VARIABLES
+    let mediaRecorder, audioChunks = [], micStream, destStream;
+
+    const notes = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+    const rainCols = ["#38bdf8", "#f87171", "#4ade80", "#fbbf24", "#c084fc", "#00ff41", "#fb7185", "#2dd4bf", "#ff00ff", "#ffc300"];
+    
+    const insts = { 
+        'piano': { name: "PIANO", type: 'triangle', g: 0.5, atk: 0.005, rel: 1.2, filter: 2200, harmonics: [{m:1, v:1}, {m:2, v:0.3}] }, 
+        'soft-grand': { name: "SOFT GRAND", type: 'sine', g: 0.6, atk: 0.05, rel: 2.0, filter: 1000, harmonics: [{m:1, v:1}, {m:2, v:0.2}] }, 
+        'crystal-piano': { name: "CRYSTAL", type: 'sine', g: 0.4, atk: 0.003, rel: 2.5, filter: 4000, harmonics: [{m:1, v:1}, {m:3.01, v:0.5}] }, 
+        'organ': { name: "ORGAN", type: 'sawtooth', g: 0.2, atk: 0.1, rel: 0.4, filter: 2000, harmonics: [{m:1, v:1}, {m:0.5, v:0.5}, {m:2, v:0.4}] }, 
+        'santoor': { name: "SANTOOR", type: 'triangle', g: 0.4, atk: 0.005, rel: 2.0, filter: 3000, harmonics: [{m:1, v:1}, {m:2, v:0.4}] },
+        'ebass': { name: "E-BASS", type: 'square', g: 0.4, atk: 0.02, rel: 0.5, filter: 350, harmonics: [{m:1, v:1}, {m:2, v:0.3}] },
+        'space': { name: "SPACE", type: 'sine', g: 0.3, atk: 0.5, rel: 3.0, filter: 700, harmonics: [{m:1, v:1}, {m:1.5, v:0.3}] },
+        'ambient-pro': { name: "AMBIENT", type: 'sine', g: 0.4, atk: 0.3, rel: 4.0, filter: 800, harmonics: [{m:1, v:1}, {m:0.5, v:0.4}] },
+        'silk-pad': { name: "SILK PAD", type: 'sine', g: 0.3, atk: 0.8, rel: 3.5, filter: 1200, harmonics: [{m:1, v:1}, {m:1.002, v:0.6}] },
+        'tabla': { name: "TABLA", isTabla: true, g: 0.7 },
+        'nagara': { name: "NAGARA", isNagara: true, g: 0.8 },
+        'bansuri': { name: "BANSURI", type: 'sine', g: 0.3, atk: 0.2, rel: 0.7, filter: 2200, harmonics: [{m:1, v:1}, {m:2, v:0.2}] },
+        'drums': { name: "DRUMS", isDrum: true, g: 0.6 },
+        'sitar': { name: "SITAR", type: 'sawtooth', g: 0.2, atk: 0.02, rel: 2.8, filter: 5000, harmonics: [{m:1, v:1}, {m:1.02, v:0.7}] },
+        'rhodes': { name: "RHODES", type: 'sine', g: 0.4, atk: 0.02, rel: 2.0, filter: 1500, harmonics: [{m:1, v:1}, {m:3, v:0.3}] },
+        'trumpet': { name: "TRUMPET", type: 'sawtooth', g: 0.15, atk: 0.08, rel: 0.3, filter: 2500, harmonics: [{m:1, v:1}, {m:2, v:0.5}] },
+        'violin': { name: "VIOLIN", type: 'sawtooth', g: 0.15, atk: 0.2, rel: 0.8, filter: 2000, harmonics: [{m:1, v:1}, {m:2, v:0.3}] },
+        'guitar': { name: "GUITAR", type: 'triangle', g: 0.35, atk: 0.02, rel: 2.2, filter: 3000, harmonics: [{m:1, v:1}, {m:2, v:0.3}] }, 
+        'sax': { name: "SAX", type: 'sawtooth', g: 0.15, atk: 0.15, rel: 0.4, filter: 2200, harmonics: [{m:1, v:1}, {m:2, v:0.4}] },
+        'synth': { name: "SYNTH", type: 'sine', g: 0.3, atk: 0.3, rel: 1.8, filter: 2500, harmonics: [{m:1, v:1}, {m:1.01, v:0.6}] }
+    };
+
+    const themeColors = [
+        ["#2c3e50", "#3498db"], ["#0a0a0a", "#00ffcc"], ["#4a0e0e", "#ffcc00"], ["#120458", "#ff0055"], ["#1b2e1b", "#8bc34a"], 
+        ["#111", "#fdfc47"], ["#001f3f", "#7fdbff"], ["#2f3640", "#f5f6fa"], ["#2d004d", "#e040fb"], ["#1a0a0a", "#ff4500"], 
+        ["#fce4ec", "#e91e63"], ["#111", "#ffffff"], ["#3e2723", "#ff9800"], ["#e1f5fe", "#03a9f4"], ["#f5f5f5", "#212121"], 
+        ["#000", "#00ff41"], ["#2d132c", "#ee4540"], ["#0d47a1", "#bbdefb"], ["#211a1d", "#8d6e63"], ["#020b16", "#00e5ff"], 
+        ["#f0f4f8", "#102a43"], ["#2e1503", "#b87333"], ["#000", "#666"],
+        ["#e0e5ec", "#a3b1c6"], ["#121212", "#cf0000"], ["#064e3b", "#10b981"], ["#2c3e50", "#bebebe"], ["#1a1a00", "#ffc400"],
+        ["#f8fafc", "#38bdf8"], ["#450a0a", "#ff4d4d"], ["#374151", "#9ca3af"], ["#2e1065", "#c4b5fd"], ["#000", "#fbbf24"],
+        ["#7c2d12", "#fdba74"], ["#020617", "#60a5fa"]
+    ];
+
+    function initDB() { let request = indexedDB.open("Radiumv199_MapDB", 3); request.onsuccess = (e) => { db = e.target.result; loadRecList(); }; request.onupgradeneeded = (e) => { let d = e.target.result; if(!d.objectStoreNames.contains("recordings")) d.createObjectStore("recordings", {keyPath: "id", autoIncrement: true}); }; }
+    
+    function boot() {
+        if (aCtx) return;
+        aCtx = new (window.AudioContext || window.webkitAudioContext)();
+        mGain = aCtx.createGain(); limiter = aCtx.createDynamicsCompressor();
+        limiter.threshold.setValueAtTime(-1.0, aCtx.currentTime); 
+        limiter.connect(aCtx.destination); mGain.connect(limiter);
+        
+        loadAll(); generateThemeDots(); generateHdrDots(); initCanvas(); initDB();
+        mGain.gain.setValueAtTime(vol * 0.5, aCtx.currentTime);
+        document.getElementById('splash').style.display = 'none';
+        renderPiano(); initSlider(); updateScroll(); updateMenuLabel();
+        
+        if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+    }
+
+    async function toggleWA_Rec() {
+        const btn = document.getElementById('recBtn');
+        const txt = document.getElementById('recBtnTxt');
+        if (!isRecording) {
+            try {
+                destStream = aCtx.createMediaStreamDestination();
+                const pFilter = aCtx.createBiquadFilter();
+                pFilter.type = "bandpass";
+                pFilter.frequency.value = 2100;
+                pFilter.Q.value = 0.5;
+                mGain.connect(pFilter);
+                pFilter.connect(destStream);
+                mediaRecorder = new MediaRecorder(destStream.stream);
+                audioChunks = [];
+                mediaRecorder.ondataavailable = (e) => audioChunks.push(e.data);
+                mediaRecorder.onstop = saveWA_Audio;
+                mediaRecorder.start();
+                isRecording = true;
+                startTime = aCtx.currentTime;
+                currentSequence = [];
+                btn.classList.add('recording');
+                txt.innerText = "STOP";
+            } catch (err) { alert("Recording engine error."); }
+        } else {
+            isRecording = false;
+            btn.classList.remove('recording');
+            txt.innerText = "REC";
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+        }
+    }
+
+    function saveWA_Audio() {
+        const audioBlob = new Blob(audioChunks, { type: 'audio/ogg; codecs=opus' });
+        const audioUrl = URL.createObjectURL(audioBlob);
+        openKB((name) => {
+            db.transaction("recordings", "readwrite").objectStore("recordings").add({ 
+                name, 
+                sequence: currentSequence, 
+                instrument: currentInst,
+                audioUrl: audioUrl,
+                blob: audioBlob    
+            });
+            setTimeout(loadRecList, 200);
+        });
+    }
+
+    function shareWA(id) {
+        db.transaction("recordings").objectStore("recordings").get(id).onsuccess = (e) => {
+            const data = e.target.result;
+            if (data.blob) {
+                const file = new File([data.blob], `${data.name}.ogg`, { type: 'audio/ogg' });
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    navigator.share({ files: [file], title: 'Radium Piano Recording', text: `Check out my piano session: ${data.name}` });
+                } else {
+                    const text = encodeURIComponent(`Radium v199: "${data.name}" (Listen to my piano composition!)`);
+                    window.open(`https://wa.me/?text=${text}`, '_blank');
+                }
+            } else {
+                const text = encodeURIComponent(`Radium v199 composition: "${data.name}"`);
+                window.open(`https://wa.me/?text=${text}`, '_blank');
+            }
+        };
+    }
+
+    function toggleFS() { if(!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); }
+    function toggleView() { document.getElementById('strip').classList.toggle('hidden-view'); }
+
+    function playKey(f, el, idx, isP = false) {
+        if (!aCtx || activeNodes.has(f)) return;
+        if(isP) autoScrollToKey(idx);
+        const ins = insts[currentInst];
+        const mKey = miniElements.get(idx);
+        const col = rainCols[idx % 10];
+        if(mKey) { mKey.classList.add('active'); mKey.style.setProperty('--key-color', col); }
+        if (isRecording && !isP) currentSequence.push({ f, idx, time: aCtx.currentTime - startTime, type: 'down' });
+        if(ins.isTabla) { playTabla(idx, el); activeNodes.set(f, {oscillators: [], vca: null, el, startTime: aCtx.currentTime, idx}); return; }
+        if(ins.isNagara) { playNagara(idx, el); activeNodes.set(f, {oscillators: [], vca: null, el, startTime: aCtx.currentTime, idx}); return; }
+        if(ins.isDrum) { playDrum(idx, el); activeNodes.set(f, {oscillators: [], vca: null, el, startTime: aCtx.currentTime, idx}); return; }
+        const vca = aCtx.createGain(), flt = aCtx.createBiquadFilter();
+        flt.type = "lowpass"; flt.frequency.setValueAtTime(ins.filter, aCtx.currentTime);
+        vca.gain.setValueAtTime(0, aCtx.currentTime); vca.gain.linearRampToValueAtTime(ins.g, aCtx.currentTime + ins.atk);
+        const oscillators = []; 
+        ins.harmonics.forEach(h => { 
+            const o = aCtx.createOscillator(); o.type = ins.type; o.frequency.value = f * h.m; 
+            const hG = aCtx.createGain(); hG.gain.value = h.v; o.connect(hG); hG.connect(flt); o.start(); oscillators.push(o); 
+        }); 
+        flt.connect(vca); vca.connect(mGain);
+        el.style.setProperty('--key-color', col);
+        el.classList.add('active'); spawnParticles(el, col);
+        activeNodes.set(f, {oscillators, vca, el, startTime: aCtx.currentTime, idx});
+    }
+
+    function stopKey(f, isP = false) {
+        if (!activeNodes.has(f)) return;
+        const node = activeNodes.get(f);
+        const {oscillators, vca, el, idx} = node;
+        const ins = insts[currentInst];
+        if (isRecording && !isP) currentSequence.push({ f, idx, time: aCtx.currentTime - startTime, type: 'up' });
+        const mKey = miniElements.get(idx);
+        if(mKey) mKey.classList.remove('active');
+        if(vca) { 
+            const rel = ins.rel || 0.4;
+            vca.gain.cancelScheduledValues(aCtx.currentTime);
+            vca.gain.setValueAtTime(vca.gain.value, aCtx.currentTime);
+            vca.gain.exponentialRampToValueAtTime(0.0001, aCtx.currentTime + rel);
+            if(oscillators) oscillators.forEach(o => o.stop(aCtx.currentTime + rel + 0.1)); 
+        }
+        el.classList.remove('active'); activeNodes.delete(f);
+    }
+
+    function playTabla(idx, el) { const variant = idx % 5; const vca = aCtx.createGain(); vca.connect(mGain); const col = rainCols[idx % 10]; el.style.setProperty('--key-color', col); el.classList.add('active'); spawnParticles(el, col); const osc = aCtx.createOscillator(); vca.gain.setValueAtTime(insts.tabla.g, aCtx.currentTime); if(variant === 0) osc.frequency.setValueAtTime(310, aCtx.currentTime); else if(variant === 1) osc.frequency.setValueAtTime(95, aCtx.currentTime); else osc.frequency.setValueAtTime(125, aCtx.currentTime); osc.type = 'triangle'; vca.gain.exponentialRampToValueAtTime(0.001, aCtx.currentTime + 0.4); osc.connect(vca); osc.start(); osc.stop(aCtx.currentTime + 0.6); setTimeout(() => { el.classList.remove('active'); const m = miniElements.get(idx); if(m) m.classList.remove('active'); }, 150); }
+    function playNagara(idx, el) { const vca = aCtx.createGain(); vca.connect(mGain); const col = rainCols[idx % 10]; el.classList.add('active'); spawnParticles(el, col); const osc = aCtx.createOscillator(); osc.type = 'triangle'; osc.frequency.setValueAtTime(75, aCtx.currentTime); vca.gain.setValueAtTime(insts.nagara.g, aCtx.currentTime); vca.gain.exponentialRampToValueAtTime(0.001, aCtx.currentTime + 0.5); osc.connect(vca); osc.start(); osc.stop(aCtx.currentTime + 0.6); setTimeout(() => { el.classList.remove('active'); const m = miniElements.get(idx); if(m) m.classList.remove('active'); }, 150); }
+    function playDrum(idx, el) { const type = idx % 3; const vca = aCtx.createGain(); vca.connect(mGain); const col = rainCols[idx % 10]; el.classList.add('active'); spawnParticles(el, col); if(type === 0) { const osc = aCtx.createOscillator(); osc.frequency.setValueAtTime(100, aCtx.currentTime); vca.gain.setValueAtTime(0.8, aCtx.currentTime); vca.gain.exponentialRampToValueAtTime(0.001, aCtx.currentTime + 0.4); osc.connect(vca); osc.start(); osc.stop(aCtx.currentTime + 0.5); } else { const noise = aCtx.createBufferSource(); const buffer = aCtx.createBuffer(1, aCtx.sampleRate * 0.1, aCtx.sampleRate); const data = buffer.getChannelData(0); for(let i=0; i<data.length; i++) data[i] = Math.random() * 2 - 1; noise.buffer = buffer; vca.gain.setValueAtTime(0.3, aCtx.currentTime); vca.gain.exponentialRampToValueAtTime(0.001, aCtx.currentTime + 0.1); noise.connect(vca); noise.start(); noise.stop(aCtx.currentTime + 0.2); } setTimeout(() => { el.classList.remove('active'); const m = miniElements.get(idx); if(m) m.classList.remove('active'); }, 100); }
+
+    function processPointer(id, x, y, isDown) { const el = document.elementFromPoint(x, y); const prevIdx = activePointers.get(id); if (isDown && el && (el.classList.contains('white') || el.classList.contains('black'))) { const currentIdx = parseInt(el.dataset.idx); if (prevIdx !== currentIdx) { if (prevIdx !== undefined) { const prevEl = keyElements.get(prevIdx); if (prevEl) stopKey(parseFloat(prevEl.dataset.freq)); } playKey(parseFloat(el.dataset.freq), el, currentIdx); activePointers.set(id, currentIdx); } } else if (prevIdx !== undefined) { const prevEl = keyElements.get(prevIdx); if (prevEl) stopKey(parseFloat(prevEl.dataset.freq)); activePointers.delete(id); } }
+    
+    function renderPiano() {
+        document.documentElement.style.setProperty('--wk-w', zoom + 'px');
+        const strip = document.getElementById('strip'); strip.innerHTML = "";
+        const miniMap = document.getElementById('miniMap'); miniMap.innerHTML = "";
+        strip.onpointerdown = (e) => { strip.setPointerCapture(e.pointerId); processPointer(e.pointerId, e.clientX, e.clientY, true); };
+        strip.onpointermove = (e) => { if (e.buttons === 0) return; processPointer(e.pointerId, e.clientX, e.clientY, true); };
+        strip.onpointerup = strip.onpointercancel = (e) => processPointer(e.pointerId, e.clientX, e.clientY, false);
+        for (let i = 21; i <= 108; i++) {
+            const n = notes[i % 12], f = 440 * Math.pow(2, (i - 69) / 12);
+            if (!n.includes('#')) {
+                const box = document.createElement('div'); box.className = 'key-box';
+                const wk = document.createElement('div'); wk.className = 'white'; wk.innerText = n; wk.dataset.freq = f; wk.dataset.idx = i; wk.style.setProperty('--key-color', rainCols[i % 10]);
+                box.appendChild(wk); keyElements.set(i, wk);
+                const mk = document.createElement('div'); mk.className = 'm-key white';
+                mk.style.setProperty('--m-wk-bg', rainCols[i % 10] + '44');
+                miniMap.appendChild(mk); miniElements.set(i, mk);
+                if (["C", "D", "F", "G", "A"].includes(n)) {
+                    const bk = document.createElement('div'); bk.className = 'black'; bk.dataset.freq = 440 * Math.pow(2, (i+1 - 69) / 12); bk.dataset.idx = i+1; bk.style.setProperty('--key-color', rainCols[(i+1) % 10]);
+                    box.appendChild(bk); keyElements.set(i+1, bk);
+                    const mbk = document.createElement('div'); mbk.className = 'm-key black';
+                    mk.appendChild(mbk); miniElements.set(i+1, mbk);
+                }
+                strip.appendChild(box);
+            }
+        }
+        updateScroll();
+    }
+
+    function initSlider() { const bar = document.getElementById('sliderBar'); let drag = false; const move = (e) => { if(!drag) return; const rect = bar.getBoundingClientRect(); const clientX = (window.innerHeight > window.innerWidth) ? e.clientY : e.clientX; const barL = (window.innerHeight > window.innerWidth) ? rect.top : rect.left; const barW = (window.innerHeight > window.innerWidth) ? rect.height : rect.width; let p = Math.max(0, Math.min(1, (clientX - barL) / barW)); const viewW = (window.innerHeight > window.innerWidth) ? window.innerHeight : window.innerWidth; scrollX = p * (document.getElementById('strip').offsetWidth - viewW); updateScroll(); }; bar.onpointerdown = (e) => { drag = true; move(e); bar.setPointerCapture(e.pointerId); }; bar.onpointermove = move; bar.onpointerup = () => drag = false; }
+    function updateScroll() { const strip = document.getElementById('strip'), handle = document.getElementById('handle'), bar = document.getElementById('sliderBar'); const viewW = (window.innerHeight > window.innerWidth) ? window.innerHeight : window.innerWidth; const maxScroll = Math.max(0, strip.offsetWidth - viewW); scrollX = Math.max(0, Math.min(maxScroll, scrollX)); strip.style.transform = `translateX(${-scrollX}px)`; const p = scrollX / (maxScroll || 1); handle.style.left = (p * (bar.offsetWidth - handle.offsetWidth)) + 'px'; saveAll(); }
+    function autoScrollToKey(idx) { const el = keyElements.get(idx); if(!el) return; const viewW = (window.innerHeight > window.innerWidth) ? window.innerHeight : window.innerWidth; const keyOffset = el.parentElement.offsetLeft; scrollX = keyOffset - (viewW / 2) + (zoom / 2); updateScroll(); }
+    function stopAllPlayback() { activePlaybackTimeouts.forEach(t => clearTimeout(t)); activePlaybackTimeouts = []; activeNodes.forEach((v,f) => stopKey(f, true)); }
+    function generateHdrDots() { const grid = document.getElementById('hdrGrid'); grid.innerHTML = ""; const currentHdr = localStorage.getItem('rd_hdr'); for(let i=1; i<=30; i++) { const cls = `h-tx${i}`; const d = document.createElement('div'); d.className = `h-dot ${cls}`; if(currentHdr === cls) d.classList.add('selected'); d.onclick = () => setHdr(cls); grid.appendChild(d); } }
+    function setHdr(cls) { for(let i=1; i<=30; i++) document.body.classList.remove(`h-tx${i}`); if(cls) document.body.classList.add(cls); localStorage.setItem('rd_hdr', cls); document.querySelectorAll('.h-dot').forEach(dot => dot.classList.toggle('selected', dot.classList.contains(cls))); toggle('hdrDrop'); }
+    function generateThemeDots() { const grid = document.getElementById('themeGrid'); grid.innerHTML = ""; const currentTheme = localStorage.getItem('rd_theme') || 't24'; themeColors.forEach((cols, i) => { const tClass = `t${i+1}`; const d = document.createElement('div'); d.className = 't-dot'; if(currentTheme === tClass) d.classList.add('selected'); d.style.background = `linear-gradient(135deg, ${cols[0]} 50%, ${cols[1]} 50%)`; d.onclick = () => { document.body.className = tClass; const savedHdr = localStorage.getItem('rd_hdr'); if(savedHdr) document.body.classList.add(savedHdr); document.querySelectorAll('.t-dot').forEach(dot => dot.classList.remove('selected')); d.classList.add('selected'); saveAll(); toggle('themeDrop'); }; grid.appendChild(d); }); }
+    function loadAll() { document.body.className = localStorage.getItem('rd_theme') || 't24'; const savedHdr = localStorage.getItem('rd_hdr'); if(savedHdr) document.body.classList.add(savedHdr); currentInst = localStorage.getItem('rd_inst') || 'piano'; vol = parseFloat(localStorage.getItem('rd_vol') || 0.8); zoom = parseInt(localStorage.getItem('rd_zoom') || 85); scrollX = parseFloat(localStorage.getItem('rd_scroll') || 0); document.getElementById('volDisp').innerText = Math.round(vol * 100) + "%"; const activeOpt = document.getElementById('opt-' + currentInst); if(activeOpt) activeOpt.classList.add('active'); updateMenuLabel(); }
+    function saveAll() { const baseTheme = Array.from(document.body.classList).find(c => c.startsWith('t')) || 't24'; localStorage.setItem('rd_theme', baseTheme); localStorage.setItem('rd_inst', currentInst); localStorage.setItem('rd_vol', vol); localStorage.setItem('rd_zoom', zoom); localStorage.setItem('rd_scroll', scrollX); }
+    
+    function loadRecList() { 
+        const container = document.getElementById('recContainer'); container.innerHTML = ""; if(!db) return; 
+        db.transaction("recordings").objectStore("recordings").openCursor(null, 'prev').onsuccess = (e) => { 
+            let cursor = e.target.result; 
+            if (cursor) { 
+                const d = cursor.value; const item = document.createElement('div'); item.className = 'rec-item'; 
+                item.innerHTML = `<strong style="flex:1; font-size:11px;">${d.name}</strong> 
+                <button class="btn-mini" onclick="playAudioOrMidi(${d.id})" style="background:var(--glow);">PLAY</button> 
+                <button class="btn-mini wa-btn" onclick="shareWA(${d.id})">WA</button>
+                <button class="btn-mini" onclick="confirmDelete(${d.id})" style="background:#444; color:#fff;">✕</button>`; 
+                container.appendChild(item); cursor.continue(); 
+            } 
+        }; 
+    }
+    
+    function playAudioOrMidi(id) {
+        toggle('recListDrop');
+        db.transaction("recordings").objectStore("recordings").get(id).onsuccess = (e) => {
+            const data = e.target.result;
+            if (data.audioUrl) {
+                const audio = new Audio(data.audioUrl);
+                audio.play();
+                if(data.sequence && data.sequence.length > 0) {
+                    playVisualsOnly(data.sequence);
+                }
+            } else {
+                playSequence(id); 
+            }
+        };
+    }
+
+    function playVisualsOnly(seq) {
+        seq.forEach(evt => {
+            let t = setTimeout(() => {
+                const el = keyElements.get(evt.idx);
+                const mk = miniElements.get(evt.idx);
+                const col = rainCols[evt.idx % 10];
+                if(evt.type === 'down') {
+                    if(el) { el.classList.add('active'); el.style.setProperty('--key-color', col); spawnParticles(el, col); autoScrollToKey(evt.idx); }
+                    if(mk) { mk.classList.add('active'); mk.style.setProperty('--key-color', col); }
+                } else {
+                    if(el) el.classList.remove('active');
+                    if(mk) mk.classList.remove('active');
+                }
+            }, evt.time * 1000);
+            activePlaybackTimeouts.push(t);
+        });
+    }
+
+    function playSequence(id) { 
+        stopAllPlayback(); 
+        db.transaction("recordings").objectStore("recordings").get(id).onsuccess = (e) => { 
+            const data = e.target.result; 
+            data.sequence.forEach(evt => { 
+                let t = setTimeout(() => {
+                    if(evt.type === 'down') playKey(evt.f, keyElements.get(evt.idx), evt.idx, true);
+                    else stopKey(evt.f, true);
+                }, evt.time * 1000); 
+                activePlaybackTimeouts.push(t); 
+            }); 
+        }; 
+    }
+
+    function confirmDelete(id) { if(confirm("Delete?")) db.transaction("recordings", "readwrite").objectStore("recordings").delete(id).onsuccess = loadRecList; }
+    function openKB(callback) { kbBuffer = ""; updateKBDisp(); const grid = document.getElementById('kbKeys'); grid.innerHTML = ""; const kbRows = [["1","2","3","4","5","6","7","8","9","0"], ["Q","W","E","R","T","Y","U","I","O","P"], ["A","S","D","F","G","H","J","K","L","DEL"], ["CANCEL", "SPACE", "SAVE"]]; kbRows.forEach(row => { const rDiv = document.createElement('div'); rDiv.style.display="flex"; rDiv.style.gap="4px"; row.forEach(key => { const k = document.createElement('div'); k.style.cssText="flex:1; background:#222; color:#fff; padding:10px; border-radius:5px; text-align:center; cursor:pointer;"; k.innerText = key; k.onclick = () => { if(key === "DEL") kbBuffer = kbBuffer.slice(0,-1); else if(key === "CANCEL") document.getElementById('kbModal').style.display='none'; else if(key === "SAVE") { if(kbBuffer.trim()) { callback(kbBuffer.trim()); document.getElementById('kbModal').style.display='none'; } } else if(key === "SPACE") kbBuffer += " "; else kbBuffer += key; updateKBDisp(); }; rDiv.appendChild(k); }); grid.appendChild(rDiv); }); document.getElementById('kbModal').style.display = 'flex'; }
+    function updateKBDisp() { document.getElementById('kbInputDisplay').innerText = kbBuffer + "_"; }
+    function initCanvas() { canvas = document.getElementById('particleCanvas'); ctx = canvas.getContext('2d'); const resize = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }; window.onresize = resize; resize(); animateParticles(); }
+    function animateParticles() { ctx.clearRect(0,0,canvas.width,canvas.height); particles = particles.filter(p => p.o > 0); particles.forEach(p => { p.y -= 2; p.o -= 0.02; ctx.globalAlpha = p.o; ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI*2); ctx.fill(); }); requestAnimationFrame(animateParticles); }
+    function spawnParticles(el, c) { const r = el.getBoundingClientRect(); for(let i=0; i<8; i++) particles.push({x: r.left + r.width/2, y: r.bottom - 40, c, o: 1}); }
+    function toggle(id) { document.querySelectorAll('.drop-box').forEach(b => { if(b.id !== id) b.style.display = 'none'; }); let d = document.getElementById(id); d.style.display = (d.style.display === 'flex') ? 'none' : 'flex'; }
+    function updI(i, el) { currentInst = i; document.querySelectorAll('.i-opt').forEach(o => o.classList.remove('active')); el.classList.add('active'); updateMenuLabel(); toggle('instDrop'); saveAll(); }
+    function updateMenuLabel() { const btn = document.getElementById('activeInstName'); if(insts[currentInst]) btn.innerText = insts[currentInst].name; }
+    function updVol(v) { vol = Math.max(0, Math.min(1, vol + v)); if(mGain) mGain.gain.value = vol * 0.5; document.getElementById('volDisp').innerText = Math.round(vol * 100) + "%"; saveAll(); }
+    function setZ(v) { zoom = Math.max(60, Math.min(150, zoom + v)); renderPiano(); saveAll(); }
+</script>
+</body>
+</html>
